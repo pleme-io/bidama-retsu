@@ -550,6 +550,28 @@ def list_or_empty(x)
   end
 end
 
+test "pluck reads one field off every record, nil where a record lacks it"
+  assert pluck([{name: "a"}, {name: "b"}], :name) == %w[a b]
+  assert pluck([{name: "a"}, {kind: "x"}], :name) == ["a", nil]
+  assert pluck([], :name) == []
+end
+
+test "second and third read by position, nil past the end"
+  assert second([1, 2, 3]) == 2
+  assert third([1, 2, 3]) == 3
+  assert second([1]).nil?
+  assert third([1, 2]).nil?
+end
+
+test "list_or_empty keeps a list and turns every other value into []"
+  assert list_or_empty([1, 2]) == [1, 2]
+  assert list_or_empty([]) == []
+  assert list_or_empty(nil) == []
+  assert list_or_empty("no") == []
+  assert list_or_empty({a: 1}) == []
+  assert list_or_empty(3) == []
+end
+
 @doc """
 as_list: nil-to-[] normalisation, in one place.
 
@@ -597,8 +619,21 @@ def partition_at(xs, i)
   halves(take_n(xs, i), drop_n(xs, i))
 end
 
+@doc """
+halves: the pair a split answers, kept first and rejected second - the one
+shape behind partition_at and partition, so every split reads the same way.
+
+    halves([1], [2, 3]) #=> [[1], [2, 3]]
+"""
 def halves(kept, rejected)
   [kept, rejected]
+end
+
+test "halves pairs the kept side before the rejected side, empties included"
+  assert halves([1], [2, 3]) == [[1], [2, 3]]
+  assert halves([], []) == [[], []]
+  assert first(halves([1], [2])) == [1]
+  assert second(halves([1], [2])) == [2]
 end
 
 @doc """
