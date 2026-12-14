@@ -503,6 +503,18 @@ end
 # before every call and gets it wrong once.
 
 @doc """
+pluck: one field off every record in a list - the one shape behind every
+names_of and domain_names in the fleet (the duplicate-shape ratchet and
+B0070 moved them here). A pair list takes `first`; a keyword record list
+takes this.
+
+    pluck([{name: "a"}, {name: "b"}], :name) #=> ["a", "b"]
+"""
+def pluck(xs, key)
+  map((m) -> get(m, key), xs)
+end
+
+@doc """
 list_or_empty: the value when it is a list, an empty list otherwise - a
 type gate where as_list is an emptiness gate (the duplicate-shape ratchet
 moved kinko's listed and ukai's list_or_empty to this one word).
