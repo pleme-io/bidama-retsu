@@ -594,7 +594,11 @@ def update_at(xs, i, v)
 end
 
 def partition_at(xs, i)
-  [take_n(xs, i), drop_n(xs, i)]
+  halves(take_n(xs, i), drop_n(xs, i))
+end
+
+def halves(kept, rejected)
+  [kept, rejected]
 end
 
 @doc """
@@ -760,7 +764,7 @@ end
 partition: Both halves of one pass, in the order [kept, rejected].
 """
 def partition(f, xs)
-  [filter(f, xs), reject(f, xs)]
+  halves(filter(f, xs), reject(f, xs))
 end
 
 @doc """
