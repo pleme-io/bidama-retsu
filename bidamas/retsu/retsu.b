@@ -515,6 +515,16 @@ def pluck(xs, key)
 end
 
 @doc """
+third: the third element of a list - the last of the positional accessors
+(first, second, third), so a p[2] wrapper never needs minting again.
+
+    third([1, 2, 3]) #=> 3
+"""
+def third(xs)
+  xs[2]
+end
+
+@doc """
 list_or_empty: the value when it is a list, an empty list otherwise - a
 type gate where as_list is an emptiness gate (the duplicate-shape ratchet
 moved kinko's listed and ukai's list_or_empty to this one word).
