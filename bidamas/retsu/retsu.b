@@ -503,6 +503,21 @@ end
 # before every call and gets it wrong once.
 
 @doc """
+list_or_empty: the value when it is a list, an empty list otherwise - a
+type gate where as_list is an emptiness gate (the duplicate-shape ratchet
+moved kinko's listed and ukai's list_or_empty to this one word).
+
+    list_or_empty("no") #=> []
+"""
+def list_or_empty(x)
+  if list?(x)
+    x
+  else
+    []
+  end
+end
+
+@doc """
 as_list: nil-to-[] normalisation, in one place.
 
 Every constructor below that can produce an empty result funnels through it,
