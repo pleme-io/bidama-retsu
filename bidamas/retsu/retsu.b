@@ -515,6 +515,17 @@ def pluck(xs, key)
 end
 
 @doc """
+second: the second element of a list - first's twin, minted the night the
+duplicate-shape campaign reached the p[1] wave (every positional accessor
+in the fleet reduces to first, second or third).
+
+    second([1, 2, 3]) #=> 2
+"""
+def second(xs)
+  xs[1]
+end
+
+@doc """
 third: the third element of a list - the last of the positional accessors
 (first, second, third), so a p[2] wrapper never needs minting again.
 
